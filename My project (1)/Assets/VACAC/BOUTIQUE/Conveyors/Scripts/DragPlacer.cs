@@ -43,7 +43,7 @@ public class DragPlacer : MonoBehaviour
 
     void Update()
     {
-        if (ghost == null) return;
+        if (ghost == null) { HandleDelete(); return; }
 
         if (Input.GetKeyDown(KeyCode.R)) yaw += 90f;
         if (Input.GetKeyDown(KeyCode.X)) elevation += elevationStep;                            // raise
@@ -75,7 +75,30 @@ public class DragPlacer : MonoBehaviour
             CancelDrag();
         }
     }
+    void HandleDelete()
+    {
+        if (!Input.GetMouseButtonDown(1)) return;
+        if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject()) return;
 
+        Ray ray = cam.ScreenPointToRay(Input.mousePosition);
+        if (!Physics.Raycast(ray, out RaycastHit hit, 500f)) return;
+
+        ConveyorPiece piece = hit.collider.GetComponentInParent<ConveyorPiece>();
+        if (piece == null || !placed.Contains(piece)) return;
+
+        // free up the snap points of any piece that was joined to this one
+        foreach (var mine in piece.snapPoints)
+            foreach (var other in placed)
+            {
+                if (other == piece) continue;
+                foreach (var s in other.snapPoints)
+                    if ((s.transform.position - mine.transform.position).sqrMagnitude < 0.01f)
+                        s.occupied = false;
+            }
+
+        placed.Remove(piece);
+        Destroy(piece.gameObject);
+    }
     bool FindSnap()
     {
         float best = snapRadius;
