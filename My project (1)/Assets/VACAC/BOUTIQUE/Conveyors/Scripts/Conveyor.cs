@@ -7,17 +7,18 @@ public class Conveyor : MonoBehaviour
     public Transform startPoint;                               //belt's start point
     public Transform endPoint;                                 //belt's end point
     public static float speedMultiplier = 1f;
+    public bool reversed;
 
     Vector3 Direction
     {
         get
         {
-            if (startPoint != null && endPoint != null)
-                return (endPoint.position - startPoint.position).normalized;
-            return transform.TransformDirection(localDirection).normalized;
+            Vector3 d = (startPoint != null && endPoint != null)
+                ? (endPoint.position - startPoint.position).normalized
+                : transform.TransformDirection(localDirection).normalized;
+            return reversed ? -d : d;
         }
     }
-
     void OnCollisionStay(Collision collision)
     {
         Rigidbody rb = collision.rigidbody;

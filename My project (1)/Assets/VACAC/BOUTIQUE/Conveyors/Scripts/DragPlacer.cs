@@ -43,8 +43,12 @@ public class DragPlacer : MonoBehaviour
 
     void Update()
     {
-        if (ghost == null) { HandleDelete(); return; }
-
+        if (ghost == null)
+        {
+            HandleDelete();
+            HandleFlip();
+            return;
+        }
         if (Input.GetKeyDown(KeyCode.R)) yaw += 90f;
         if (Input.GetKeyDown(KeyCode.X)) elevation += elevationStep;                            // raise
         if (Input.GetKeyDown(KeyCode.Z)) elevation = Mathf.Max(0f, elevation - elevationStep);  // lower
@@ -73,6 +77,21 @@ public class DragPlacer : MonoBehaviour
             bool overUI = EventSystem.current != null && EventSystem.current.IsPointerOverGameObject();
             if (validPos && !overUI) Drop();
             CancelDrag();
+        }
+    }
+    void HandleFlip()
+    {
+        if (!Input.GetKeyDown(KeyCode.F)) return;
+        if (UnityEngine.EventSystems.EventSystem.current != null &&
+            UnityEngine.EventSystems.EventSystem.current.IsPointerOverGameObject()) return;
+
+        Ray r = cam.ScreenPointToRay(Input.mousePosition);
+        if (Physics.Raycast(r, out RaycastHit hit))
+        {
+            var piece = hit.collider.GetComponentInParent<ConveyorPiece>();
+            if (piece == null) return;
+            foreach (var c in piece.GetComponentsInChildren<Conveyor>())
+                c.reversed = !c.reversed;
         }
     }
     void HandleDelete()
