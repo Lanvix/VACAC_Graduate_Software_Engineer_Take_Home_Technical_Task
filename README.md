@@ -2,8 +2,6 @@ Modular Conveyor System
 
 A Unity prototype for the VACAC Graduate Software Engineer take-home task. Place conveyor pieces on a floor, snap them into a continuous line, and watch products ride along them.
 
-GitHub: REPLACE_WITH_REPO_LINK
-
 Description
 
 The player builds a conveyor line from the three provided pieces (long straight, short straight and incline). Pieces are dragged from a palette onto the floor, snap end to end, and carry boxes and cans along the line once the simulation is started.
