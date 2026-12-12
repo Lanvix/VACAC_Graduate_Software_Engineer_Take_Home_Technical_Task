@@ -6,6 +6,7 @@ public class Conveyor : MonoBehaviour
     public Vector3 localDirection = Vector3.up;        //belt's local travel axis
     public Transform startPoint;                               //belt's start point
     public Transform endPoint;                                 //belt's end point
+    public static float speedMultiplier = 1f;
 
     Vector3 Direction
     {
@@ -24,7 +25,7 @@ public class Conveyor : MonoBehaviour
 
         rb.WakeUp();   // sleeping bodies stop sending collision events
 
-        Vector3 belt = Direction * speed;
+        Vector3 belt = Direction * speed * speedMultiplier;
         Vector3 v = rb.linearVelocity;
         float y = Mathf.Abs(belt.y) > 0.01f ? belt.y : v.y;
         rb.linearVelocity = new Vector3(belt.x, y, belt.z);
