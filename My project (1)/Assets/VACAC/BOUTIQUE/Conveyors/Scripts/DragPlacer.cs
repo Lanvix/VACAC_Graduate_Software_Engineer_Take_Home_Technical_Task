@@ -9,7 +9,6 @@ public class DragPlacer : MonoBehaviour
     public LayerMask groundMask;         // floor on its own layer
     public float snapRadius = 1f;
     public float gridSize = 0.5f;        // 0 = no grid
-
     public readonly List<ConveyorPiece> placed = new List<ConveyorPiece>();
     ConveyorPiece ghost;
     int ghostIndex;
@@ -18,7 +17,8 @@ public class DragPlacer : MonoBehaviour
     SnapPoint ghostSnap, targetSnap;
     Quaternion baseRot;
     float heightOffset;
-
+    public float elevationStep = 0.25f;
+    float elevation;
 
     // called by the palette buttons
     public void BeginDrag(int index)
@@ -46,7 +46,8 @@ public class DragPlacer : MonoBehaviour
         if (ghost == null) return;
 
         if (Input.GetKeyDown(KeyCode.R)) yaw += 90f;
-
+        if (Input.GetKeyDown(KeyCode.X)) elevation += elevationStep;                            // raise
+        if (Input.GetKeyDown(KeyCode.Z)) elevation = Mathf.Max(0f, elevation - elevationStep);  // lower
         validPos = false;
         ghostSnap = targetSnap = null;
 
@@ -54,7 +55,7 @@ public class DragPlacer : MonoBehaviour
         if (Physics.Raycast(ray, out RaycastHit hit, 500f, groundMask))
         {
             Vector3 p = hit.point;
-            p.y += heightOffset;
+            p.y += heightOffset + elevation;
             if (gridSize > 0f)
             {
                 p.x = Mathf.Round(p.x / gridSize) * gridSize;
