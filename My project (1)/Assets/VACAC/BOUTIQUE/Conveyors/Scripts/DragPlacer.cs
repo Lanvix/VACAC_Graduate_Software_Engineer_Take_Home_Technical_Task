@@ -10,7 +10,7 @@ public class DragPlacer : MonoBehaviour
     public float snapRadius = 1f;
     public float gridSize = 0.5f;        // 0 = no grid
 
-    readonly List<ConveyorPiece> placed = new List<ConveyorPiece>();
+    public readonly List<ConveyorPiece> placed = new List<ConveyorPiece>();
     ConveyorPiece ghost;
     int ghostIndex;
     float yaw;
@@ -84,6 +84,7 @@ public class DragPlacer : MonoBehaviour
                 if (t.occupied) continue;
                 foreach (var m in ghost.snapPoints)
                 {
+                    if (m.name == t.name) continue;   // only join Start to End
                     Vector3 d = t.transform.position - m.transform.position;
                     d.y = 0f;
                     if (d.magnitude < best)

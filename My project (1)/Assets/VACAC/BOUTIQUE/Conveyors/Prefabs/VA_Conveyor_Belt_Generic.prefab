@@ -44,6 +44,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2ea9464df3026ce48a809bca57993cd1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SnapPoint
+  occupied: 0
 --- !u!1 &7366268010175857786
 GameObject:
   m_ObjectHideFlags: 0
@@ -88,6 +89,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2ea9464df3026ce48a809bca57993cd1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SnapPoint
+  occupied: 0
 --- !u!1001 &4116556335992946643
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -153,6 +155,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 5304cb3a7b0cc0b4f8f875c29f738200, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1529262613408732592}
+    - targetCorrespondingSourceObject: {fileID: 7863846475365380015, guid: 5304cb3a7b0cc0b4f8f875c29f738200, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7749052606071572496}
+    - targetCorrespondingSourceObject: {fileID: 7863846475365380015, guid: 5304cb3a7b0cc0b4f8f875c29f738200, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6252051299053330023}
   m_SourcePrefab: {fileID: 100100000, guid: 5304cb3a7b0cc0b4f8f875c29f738200, type: 3}
 --- !u!1 &3882555863569990274 stripped
 GameObject:
@@ -171,8 +179,52 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f5d48baad18a71146bd12444e61b3bf4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ConveyorPiece
+  snapPoints: []
 --- !u!4 &4515504383999563832 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 5304cb3a7b0cc0b4f8f875c29f738200, type: 3}
   m_PrefabInstance: {fileID: 4116556335992946643}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &6053133226185216124 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7863846475365380015, guid: 5304cb3a7b0cc0b4f8f875c29f738200, type: 3}
+  m_PrefabInstance: {fileID: 4116556335992946643}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &7749052606071572496
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6053133226185216124}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f483c0a6b7de9d4d95a03a6203c7813, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Conveyor
+  speed: 1
+  localDirection: {x: 0, y: 1, z: 0}
+  startPoint: {fileID: 5161641769683475563}
+  endPoint: {fileID: 6674133195609724497}
+--- !u!64 &6252051299053330023
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6053133226185216124}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -2153413554519013670, guid: 5304cb3a7b0cc0b4f8f875c29f738200, type: 3}
