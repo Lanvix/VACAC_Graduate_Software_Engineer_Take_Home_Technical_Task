@@ -3,14 +3,22 @@ using UnityEngine;
 public class Product : MonoBehaviour
 {
     public float despawnDelay = 3f;
-    bool timerStarted;
+    float beltTime;
+    bool despawning;
+
+    void OnCollisionStay(Collision c)
+    {
+        if (c.gameObject.GetComponent<Conveyor>() != null)
+            beltTime += Time.deltaTime;
+    }
 
     void OnCollisionEnter(Collision c)
     {
-        if (timerStarted) return;
+        if (despawning) return;
         if (c.gameObject.layer == LayerMask.NameToLayer("Ground"))
         {
-            timerStarted = true;
+            despawning = true;
+            if (beltTime > 1f) DeliveryCounter.Count++;
             Destroy(gameObject, despawnDelay);
         }
     }
